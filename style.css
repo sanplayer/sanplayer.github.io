@@ -2377,6 +2377,7 @@ button:active { background: var(--feedback-color); }
     display: flex;
     align-items: center;
     justify-content: center;
+    background: rgba(0,0,0,0.1);
 }
 
 .overlay-layer-legendas button svg.icon {
