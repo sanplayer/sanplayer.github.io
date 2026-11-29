@@ -6228,11 +6228,6 @@ function onPlayerReady(event) {
         }
     }
 
-    if (player.shouldPlayOnReady && typeof ytPlayer.playVideo === 'function') {
-        ytPlayer.playVideo();
-        player.shouldPlayOnReady = false;
-    }
-
     if (updateProgressInterval) {
         clearInterval(updateProgressInterval);
     }
@@ -8074,7 +8069,11 @@ document.addEventListener('fullscreenchange', () => {
 function onProgressInput(event) {
     const progressBar = event.target;
     const value = Number(progressBar.value);
-    const duration = player.currentDuration || 0;
+    const playerDuration = ytPlayer && typeof ytPlayer.getDuration === 'function'
+        ? ytPlayer.getDuration()
+        : 0;
+    const duration = playerDuration > 0 ? playerDuration : (player.currentDuration || 0);
+    if (playerDuration > 0) player.currentDuration = playerDuration;
     const seconds = (duration * value) / 100;
     // Mostrar tempo atual enquanto arrasta
     document.getElementById('timeCurrent').textContent = formatTime(seconds);
@@ -8082,19 +8081,29 @@ function onProgressInput(event) {
     // Atualizar visual imediato do preenchimento
     progressBar.style.setProperty('--progress-bar-fill', `${Math.min(100, Math.max(0, value))}% 100%`);
     // Se possível, seek em tempo real para maior fluidez (cauteloso)
-    if (player.ytReady && ytPlayer) {
-        try { ytPlayer.seekTo(seconds, true); } catch (e) { /* ignore */ }
+    if (player.ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function' && duration > 0) {
+        ytPlayer.seekTo(seconds, true);
     }
 }
 
 function onProgressChange(event) {
     const value = Number(event.target.value);
-    const duration = player.currentDuration || 0;
+    const playerDuration = ytPlayer && typeof ytPlayer.getDuration === 'function'
+        ? ytPlayer.getDuration()
+        : 0;
+    const duration = playerDuration > 0 ? playerDuration : (player.currentDuration || 0);
+    if (playerDuration > 0) player.currentDuration = playerDuration;
     const seconds = (duration * value) / 100;
 
     player.currentTime = seconds;
-    if (player.ytReady && ytPlayer) {
+    if (player.ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function' && duration > 0) {
         ytPlayer.seekTo(seconds, true);
+    } else if (!player.ytReady || !ytPlayer) {
+        console.warn('[Progress] Não foi possível buscar: player do YouTube ainda não está pronto');
+    } else if (typeof ytPlayer.seekTo !== 'function') {
+        console.warn('[Progress] Não foi possível buscar: método seekTo indisponível');
+    } else if (duration <= 0) {
+        console.warn('[Progress] Não foi possível buscar: duração do vídeo ainda indisponível');
     }
     updateProgressBar();
 }
