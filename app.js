@@ -6119,6 +6119,7 @@ function loadVideo(video) {
     pendingCueVideoId = video.id;
 
     if (ytPlayer && player.ytReady && typeof ytPlayer.cueVideoById === 'function') {
+        MediaBridge.attachPlayer(ytPlayer);
         if (!player.shouldPlayOnReady && player.isPlaying &&
             typeof ytPlayer.pauseVideo === 'function') {
             ytPlayer.pauseVideo();
@@ -6209,7 +6210,10 @@ window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
 
 function onPlayerReady(event) {
     const readyPlayer = event?.target;
-    if (!readyPlayer || typeof readyPlayer.cueVideoById !== 'function') {
+    if (!readyPlayer ||
+        typeof readyPlayer.cueVideoById !== 'function' ||
+        typeof readyPlayer.playVideo !== 'function' ||
+        typeof readyPlayer.pauseVideo !== 'function') {
         console.warn('[YouTube] onPlayerReady recebeu uma instância incompleta');
         return;
     }
@@ -6302,14 +6306,25 @@ function onPlayerStateChange(event) {
     // =================================================================
     
     const state = event?.data;
-    const statePlayer = event?.target || ytPlayer;
+    const eventPlayer = event?.target;
+    const hasPlayerMethods = (candidate) =>
+        candidate &&
+        typeof candidate.cueVideoById === 'function' &&
+        typeof candidate.playVideo === 'function' &&
+        typeof candidate.pauseVideo === 'function';
 
-    if (!statePlayer) return;
-
-    if (statePlayer !== ytPlayer) {
-        ytPlayer = statePlayer;
+    if (hasPlayerMethods(eventPlayer) && eventPlayer !== ytPlayer) {
+        ytPlayer = eventPlayer;
         player.ytReady = true;
     }
+
+    const statePlayer = hasPlayerMethods(ytPlayer) ? ytPlayer : null;
+    if (!statePlayer) {
+        console.warn('[YouTube] Ignorando evento: instância do player não está válida');
+        return;
+    }
+
+    MediaBridge.attachPlayer(statePlayer);
 
     // YT.State: -1 unstarted, 0 ended, 1 playing, 2 paused, 3 buffering, 5 cued
     if (state === YT.PlayerState.PLAYING) {
@@ -6368,7 +6383,8 @@ function onPlayerStateChange(event) {
         // Se shouldPlayOnReady for true, é o momento correto para chamar playVideo()
         if (player.shouldPlayOnReady && statePlayer && player.ytReady &&
             typeof statePlayer.playVideo === 'function') {
-            statePlayer.playVideo();
+            MediaBridge.attachPlayer(statePlayer);
+            MediaBridge.play();
             player.shouldPlayOnReady = false;
         }
     } else if (state === YT.PlayerState.BUFFERING) {
@@ -6417,6 +6433,7 @@ function playerPlay() {
     // ================================================================
     
     if (player.ytReady && ytPlayer) {
+        MediaBridge.attachPlayer(ytPlayer);
         MediaBridge.play();
     }
 }
@@ -6438,6 +6455,7 @@ function playerPause() {
     // ================================================================
     
     if (player.ytReady && ytPlayer) {
+        MediaBridge.attachPlayer(ytPlayer);
         MediaBridge.pause();
     }
     player.isPlaying = false;
