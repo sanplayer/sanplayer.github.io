@@ -87,7 +87,7 @@ function shareVideo(video, playlist) {
     return;
   }
 
-  const url = `${getShareBaseUrl()}/index.html?videoId=${video.id}`;
+  const url = `${getShareBaseUrl()}/index.html?videoId=${encodeURIComponent(video.id)}`;
   const text = `Escutando: ${video.title} - ${video.artist} no SanPlayer`;
 
   nativeShare({
@@ -215,7 +215,7 @@ function shareItem(index, getCurrentViewVideos) {
   }
   
   const text = `Escutando: ${video.title} - ${video.artist} no SanPlayer`;
-  const url = `${getShareBaseUrl()}?videoId=${video.id}`;
+  const url = `${getShareBaseUrl()}/index.html?videoId=${encodeURIComponent(video.id)}`;
   
   // 🔥 Usar função central nativeShare()
   nativeShare({

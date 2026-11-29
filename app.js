@@ -546,7 +546,9 @@ document.addEventListener('networkchange', (ev) => {
             const video = getCurrentPlayingVideo();
             if (video) {
                 console.log('[NetworkChange] 📹 Recarregando vídeo:', video.title);
-                ytPlayer.cueVideoById(video.id);
+                if (typeof ytPlayer.cueVideoById === 'function') {
+                    ytPlayer.cueVideoById(video.id);
+                }
                 // Se estava tocando antes, retomar
                 if (player.isPlaying) {
                     ytPlayer.playVideo();
@@ -1184,6 +1186,8 @@ let ytPlayerInitialized = false;
 let updateProgressInterval = null;
 let progressDragging = false;
 let addingItemToPlaylist = false;   // Flag para indicar se estamos adicionando um item a uma playlist
+let pendingCueVideoId = null;
+let youtubeApiRetryTimer = null;
 let previousPlaylistState = null;   // Guardar estado anterior de playlist
 let videoToAdd = null;              // Guardar vídeo a ser adicionado
 
@@ -2884,6 +2888,9 @@ async function initApp() {
 
     initPlayerUI(); // Inicializa UI primeiro
 
+    // Criar o YouTube player uma única vez, independentemente dos parâmetros da URL
+    onYouTubeIframeAPIReady();
+
     // Sincronizar estado favorito atual
     // Assim quando updateFavoriteButton() for chamada, player.favorites já está populado
     loadFavorites();
@@ -4157,7 +4164,9 @@ function refreshPlayerUI() {
     updateActivePlaylistItem();
     updateShuffleButton();
     updateRepeatButton();
-    if (ytPlayer && player.ytReady) {
+    if (ytPlayer && player.ytReady &&
+        typeof ytPlayer.getCurrentTime === 'function' &&
+        typeof ytPlayer.getDuration === 'function') {
         player.currentTime = ytPlayer.getCurrentTime();
         player.currentDuration = ytPlayer.getDuration();
     }
@@ -6107,10 +6116,13 @@ function loadVideo(video) {
         return;  // Silencioso durante restore
     }
 
-    if (ytPlayer && typeof ytPlayer.cueVideoById === 'function') {
+    pendingCueVideoId = video.id;
+
+    if (ytPlayer && player.ytReady && typeof ytPlayer.cueVideoById === 'function') {
         ytPlayer.cueVideoById(video.id);
+        pendingCueVideoId = null;
         // playVideo() será chamado pelo handler CUED em onPlayerStateChange quando shouldPlayOnReady for true
-    } else if (window.YT && window.YT.Player && !ytPlayer && !ytPlayerInitialized) {
+    } else if (window.YT && window.YT.Player && !ytPlayerInitialized) {
         onYouTubeIframeAPIReady();
     } else if (window.YT && window.YT.Player && ytPlayer && !document.getElementById('player')?.querySelector('iframe')) {
         // ⚠️ GUARDBRAIL WEBVIEW: Se ytPlayer existe mas o iframe desapareceu do DOM
@@ -6146,45 +6158,79 @@ function onYouTubeIframeAPIReady() {
     // Verificar se a API do YouTube está disponível
     if (!window.YT || !window.YT.Player) {
         console.warn('YouTube API ainda não está carregada. Tentando novamente...');
-        setTimeout(onYouTubeIframeAPIReady, 500);
+        if (!youtubeApiRetryTimer) {
+            youtubeApiRetryTimer = setTimeout(() => {
+                youtubeApiRetryTimer = null;
+                onYouTubeIframeAPIReady();
+            }, 500);
+        }
         return;
     }
     
+    if (youtubeApiRetryTimer) {
+        clearTimeout(youtubeApiRetryTimer);
+        youtubeApiRetryTimer = null;
+    }
+
     ytPlayerInitialized = true;
 
-    ytPlayer = new YT.Player('player', {
-        height: '100%',
-        width: '100%',
-        videoId: player.currentPlaylist?.videos?.[player.currentVideoIndex]?.id || '',
-        playerVars: {
-            autoplay: 0,
-            controls: 1,
-            rel: 0,
-            modestbranding: 1,
-            enablejsapi: 1,
-            origin: window.location.origin,
-        },
-        events: {
-            onReady: onPlayerReady,
-            onStateChange: onPlayerStateChange,
-        }
-    });
+    try {
+        ytPlayer = new YT.Player('player', {
+            height: '100%',
+            width: '100%',
+            videoId: pendingCueVideoId ||
+                player.currentPlaylist?.videos?.[player.currentVideoIndex]?.id ||
+                '',
+            playerVars: {
+                autoplay: 0,
+                controls: 1,
+                rel: 0,
+                modestbranding: 1,
+                enablejsapi: 1,
+                origin: window.location.origin,
+            },
+            events: {
+                onReady: onPlayerReady,
+                onStateChange: onPlayerStateChange,
+            }
+        });
+    } catch (error) {
+        ytPlayerInitialized = false;
+        ytPlayer = null;
+        console.error('[YouTube] Falha ao criar o player:', error);
+    }
 }
 
+window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+
 function onPlayerReady(event) {
+    const readyPlayer = event?.target;
+    if (!readyPlayer || typeof readyPlayer.cueVideoById !== 'function') {
+        console.warn('[YouTube] onPlayerReady recebeu uma instância incompleta');
+        return;
+    }
+
+    ytPlayer = readyPlayer;
     player.ytReady = true;
     MediaBridge.attachPlayer(ytPlayer);
 
     // 🔥 REAPLICAR O VÍDEO CORRETO
-    if (player.currentPlaylist) {
+    const videoIdToCue = pendingCueVideoId ||
+        (player.currentPlaylist ? player.currentPlaylist.videos[player.currentVideoIndex]?.id : null);
+
+    if (videoIdToCue) {
+        ytPlayer.cueVideoById(videoIdToCue);
+        pendingCueVideoId = null;
+    } else if (player.currentPlaylist) {
         const video = player.currentPlaylist.videos[player.currentVideoIndex];
         if (video) {
             ytPlayer.cueVideoById(video.id);
-            if (player.shouldPlayOnReady) {
-                ytPlayer.playVideo();
-                player.shouldPlayOnReady = false;
-            }
         }
+    }
+
+    if (player.shouldPlayOnReady && typeof ytPlayer.playVideo === 'function') {
+        ytPlayer.playVideo();
+        player.shouldPlayOnReady = false;
     }
 
     if (updateProgressInterval) {
@@ -6193,6 +6239,9 @@ function onPlayerReady(event) {
 
     updateProgressInterval = setInterval(() => {
         if (!ytPlayer || !player.ytReady) return;
+
+        if (typeof ytPlayer.getDuration !== 'function' ||
+            typeof ytPlayer.getCurrentTime !== 'function') return;
 
         const duration = ytPlayer.getDuration();
         const currentTime = ytPlayer.getCurrentTime();
@@ -6224,7 +6273,9 @@ function updatePlaylistDurations() {
         // Outros vídeos permanecerão como '-' (limitação da API do YouTube)
         if (durationElement && index === player.currentVideoIndex) {
             if (player.ytReady && ytPlayer) {
-                const duration = ytPlayer.getDuration();
+                const duration = typeof ytPlayer.getDuration === 'function'
+                    ? ytPlayer.getDuration()
+                    : 0;
                 if (duration > 0) {
                     durationElement.textContent = formatTime(duration);
                 }
@@ -6251,13 +6302,25 @@ function onPlayerStateChange(event) {
     // - Links compartilhados falharão
     // =================================================================
     
-    const state = event.data;
+    const state = event?.data;
+    const statePlayer = event?.target || ytPlayer;
+
+    if (!statePlayer) return;
+
+    if (statePlayer !== ytPlayer) {
+        ytPlayer = statePlayer;
+        player.ytReady = true;
+    }
 
     // YT.State: -1 unstarted, 0 ended, 1 playing, 2 paused, 3 buffering, 5 cued
     if (state === YT.PlayerState.PLAYING) {
         player.isPlaying = true;
-        player.currentDuration = ytPlayer.getDuration();
-        player.currentTime = ytPlayer.getCurrentTime();
+        player.currentDuration = typeof statePlayer.getDuration === 'function'
+            ? statePlayer.getDuration()
+            : player.currentDuration || 0;
+        player.currentTime = typeof statePlayer.getCurrentTime === 'function'
+            ? statePlayer.getCurrentTime()
+            : player.currentTime || 0;
         updatePlayPauseButton();
         updateProgressBar();
         updateActivePlaylistItem();
@@ -6268,7 +6331,9 @@ function onPlayerStateChange(event) {
         // NÃO chamar aqui para evitar spam desnecessário
     } else if (state === YT.PlayerState.PAUSED) {
         player.isPlaying = false;
-        player.currentTime = ytPlayer.getCurrentTime();
+        player.currentTime = typeof statePlayer.getCurrentTime === 'function'
+            ? statePlayer.getCurrentTime()
+            : player.currentTime || 0;
         updatePlayPauseButton();
         updateProgressBar();
         updateActivePlaylistItem();
@@ -6281,7 +6346,9 @@ function onPlayerStateChange(event) {
         // Player entrou em CUED após cueVideoById()
         // 💾 NEW: Se restaurando do localStorage, aplicar seek + auto-play
         if (player._restoreTime !== undefined && player._restoreTime > 0) {
-            ytPlayer.seekTo(player._restoreTime);
+            if (typeof statePlayer.seekTo === 'function') {
+                statePlayer.seekTo(player._restoreTime);
+            }
             console.log('[Restore] ⏱️ Tempo restaurado:', player._restoreTime);
             player._restoreTime = undefined; // Limpar para não repetir
         }
@@ -6295,8 +6362,9 @@ function onPlayerStateChange(event) {
         
         // Player entrou em CUED após cueVideoById()
         // Se shouldPlayOnReady for true, é o momento correto para chamar playVideo()
-        if (player.shouldPlayOnReady && ytPlayer && player.ytReady) {
-            ytPlayer.playVideo();
+        if (player.shouldPlayOnReady && statePlayer && player.ytReady &&
+            typeof statePlayer.playVideo === 'function') {
+            statePlayer.playVideo();
             player.shouldPlayOnReady = false;
         }
     } else if (state === YT.PlayerState.BUFFERING) {
@@ -6311,8 +6379,12 @@ function onPlayerStateChange(event) {
 
         if (player.repeatMode === 2) {
             // Repetir a música atual
-            ytPlayer.seekTo(0);
-            ytPlayer.playVideo();
+            if (typeof statePlayer.seekTo === 'function') {
+                statePlayer.seekTo(0);
+            }
+            if (typeof statePlayer.playVideo === 'function') {
+                statePlayer.playVideo();
+            }
         } else {
             // Tocar próximo vídeo automaticamente
             // nextVideo() setará shouldPlayOnReady = true

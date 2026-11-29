@@ -135,6 +135,7 @@ let mediaState = {
     // 🎮 YOUTUBE ADAPTER
     ytPlayer: null,
     ytReady: false,
+    pendingTrackId: null,
     
     // 💾 RESTORE FLAGS (interno)
     _restoreTime: undefined,
@@ -597,13 +598,18 @@ class MediaBridge {
      * @param {Object} ytPlayer - Instância do YouTube player
      */
     static attachPlayer(ytPlayer) {
-        if (!ytPlayer) {
+        if (!ytPlayer || typeof ytPlayer.cueVideoById !== 'function') {
             console.warn('[MediaBridge] ⚠️ Invalid YouTube player');
             return;
         }
 
         mediaState.ytPlayer = ytPlayer;
         mediaState.ytReady = true;
+
+        if (mediaState.pendingTrackId) {
+            ytPlayer.cueVideoById(mediaState.pendingTrackId);
+            mediaState.pendingTrackId = null;
+        }
 
         console.log('[MediaBridge] 🎮 YouTube player attached');
         mediaEvents.emit('playerAttached', { player: ytPlayer });
@@ -656,6 +662,9 @@ class MediaBridge {
         if (mediaState.ytPlayer && typeof mediaState.ytPlayer.cueVideoById === 'function') {
             mediaState.ytPlayer.cueVideoById(track.id);
             console.log('[MediaBridge] 🎬 Video cued:', track.title);
+        } else {
+            mediaState.pendingTrackId = track.id;
+            console.log('[MediaBridge] 🎬 Video queued until YouTube player is ready:', track.title);
         }
 
         mediaEvents.emit('trackLoaded', { track, autoPlay });
@@ -666,18 +675,30 @@ class MediaBridge {
      * @param {Object} event - YouTube player event
      */
     static handlePlayerStateChange(event) {
-        const state = event.data;
+        const state = event?.data;
+        const statePlayer = event?.target || mediaState.ytPlayer;
+
+        if (statePlayer) {
+            mediaState.ytPlayer = statePlayer;
+            mediaState.ytReady = true;
+        }
 
         // YT.State: -1 unstarted, 0 ended, 1 playing, 2 paused, 3 buffering, 5 cued
         if (state === YT.PlayerState.PLAYING) {
             this.setPlaybackState(true);
-            mediaState.duration = mediaState.ytPlayer?.getDuration() || 0;
-            mediaState.currentTime = mediaState.ytPlayer?.getCurrentTime() || 0;
+            mediaState.duration = typeof mediaState.ytPlayer?.getDuration === 'function'
+                ? mediaState.ytPlayer.getDuration()
+                : mediaState.duration || 0;
+            mediaState.currentTime = typeof mediaState.ytPlayer?.getCurrentTime === 'function'
+                ? mediaState.ytPlayer.getCurrentTime()
+                : mediaState.currentTime || 0;
             mediaEvents.emit('playing', {});
 
         } else if (state === YT.PlayerState.PAUSED) {
             this.setPlaybackState(false);
-            mediaState.currentTime = mediaState.ytPlayer?.getCurrentTime() || 0;
+            mediaState.currentTime = typeof mediaState.ytPlayer?.getCurrentTime === 'function'
+                ? mediaState.ytPlayer.getCurrentTime()
+                : mediaState.currentTime || 0;
             mediaEvents.emit('paused', {});
 
         } else if (state === YT.PlayerState.CUED) {
@@ -692,6 +713,9 @@ class MediaBridge {
             if (mediaState._restoreAutoPlay === true && mediaState.shouldPlayOnReady) {
                 this.play();
                 mediaState._restoreAutoPlay = undefined;
+            } else if (mediaState.shouldPlayOnReady) {
+                this.play();
+                mediaState.shouldPlayOnReady = false;
             }
 
             mediaEvents.emit('cued', {});
