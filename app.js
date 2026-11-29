@@ -6119,6 +6119,10 @@ function loadVideo(video) {
     pendingCueVideoId = video.id;
 
     if (ytPlayer && player.ytReady && typeof ytPlayer.cueVideoById === 'function') {
+        if (!player.shouldPlayOnReady && player.isPlaying &&
+            typeof ytPlayer.pauseVideo === 'function') {
+            ytPlayer.pauseVideo();
+        }
         ytPlayer.cueVideoById(video.id);
         pendingCueVideoId = null;
         // playVideo() será chamado pelo handler CUED em onPlayerStateChange quando shouldPlayOnReady for true
@@ -6338,6 +6342,11 @@ function onPlayerStateChange(event) {
         // 💾 NOTA: persistPlayerState() é chamada pelo throttle em setInterval()
         // NÃO chamar aqui para evitar spam desnecessário
     } else if (state === YT.PlayerState.CUED) {
+        player.isPlaying = false;
+        updatePlayPauseButton();
+        updateProgressBar();
+        MediaBridge.setPlaybackState(false);
+
         // Player entrou em CUED após cueVideoById()
         // 💾 NEW: Se restaurando do localStorage, aplicar seek + auto-play
         if (player._restoreTime !== undefined && player._restoreTime > 0) {
