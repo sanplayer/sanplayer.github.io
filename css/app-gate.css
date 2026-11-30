@@ -162,7 +162,10 @@
     transform: scale(0.98);
     background: linear-gradient(90deg, #9333ea 0%, #4f46e5 55%, #0284c7 100%);
 }
-
+.gate-btn:hover {
+    transform: scale(0.98);
+    background: linear-gradient(90deg, #9333ea 0%, #4f46e5 55%, #0284c7 100%);
+}
 .platform-badge {
   display: inline-flex;
   align-items: center;
