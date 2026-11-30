@@ -1,7 +1,7 @@
 const APK_VERSION = '1.0.3.9';
 const APK_DOWNLOAD = {
-    url: `/apk/Instalador_SanPlayer_v${APK_VERSION}.apk`,
-    filename: `Instalador_SanPlayer_v${APK_VERSION}.apk`
+    url: `/apk/SanPlayer_v${APK_VERSION}.apk`,
+    filename: `SanPlayer_v${APK_VERSION}.apk`
 };
 
 function baixarAPK() {
