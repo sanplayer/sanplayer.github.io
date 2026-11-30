@@ -41,6 +41,7 @@
         justify-content: center;
         background-image: url(/assets/bg.webp);
         background-position: top;
+        transform: scaleX(-1);
     }
 }
 
