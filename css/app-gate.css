@@ -1,0 +1,134 @@
+:root {
+    --bg-gate: #000000;
+    --bg-card: #0f0d12;
+    --accent-fire: linear-gradient(135deg, #673AB7 0%, #9C27B0 100%);
+    --text-main: #ffffff;
+    --text-muted: #cbcbcb;
+}
+
+#sanplayer-gate {
+    position: fixed;
+    height: 100dvh;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    background-image: url(/assets/splash-wide.webp);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: var(--bg-gate);
+    color: var(--text-main);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    padding: 20px;
+}
+
+@media (orientation: portrait) and (max-width: 768px) {
+    #sanplayer-gate {
+        justify-content: center;
+        background-image: url(/assets/splash.webp);
+    }
+}
+
+@media (orientation: landscape) and (max-width: 900px) {
+    #sanplayer-gate {
+        justify-content: right;
+        background-image: url(/assets/splash-wide.webp);
+    }
+
+    .gate-desc {
+        font-size: .875rem !important;
+        color: #fff !important;
+    }
+
+    .gate-title {
+        font-size: 1.2rem !important;
+    }
+
+    .gate-container {
+        padding: 0 !important;
+        background: none !important;
+        gap: 15px !important;
+    }
+}
+
+.gate-container {
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    bottom: 0;
+    position: fixed;
+    margin-bottom: 20px;
+}
+
+.gate-icon-wrapper {
+    width: 70px;
+    height: 70px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px rgba(255,255,255,0.2) solid;
+    top: 20px;
+    position: fixed;
+    left: 20px;
+}
+
+.gate-icon-wrapper svg {
+    width: 64px;
+    height: 64px;
+    fill: url(#fire-grad-gate);
+}
+
+.gate-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 10px #010228;
+}
+
+.gate-desc {
+    color: #ffffff;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    text-shadow: 0 0 10px #010228;
+    font-weight: 600;
+}
+
+.gate-btn {
+    background: var(--accent-fire);
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    height: 60px;
+    width: 90%;
+    transition: transform 0.1s ease;
+    cursor: pointer;
+}
+
+.gate-btn:active {
+    transform: scale(0.98);
+}
+
+.gate-badge {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border: none;
+}
