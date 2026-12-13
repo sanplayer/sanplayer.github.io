@@ -49,6 +49,9 @@
 import { shareVideo, sharePlaylist, shareArtist, handleShare, shareMusic, shareItem } from '/adapters/share.js';
 import MediaBridge from '/media/MediaBridge.js';
 
+const LANDSCAPE_MOBILE_QUERY = '(orientation: landscape) and (pointer: coarse), ' +
+    '(orientation: landscape) and (max-height: 600px) and (hover: none)';
+
 //
 
 const INITIAL_TRACK_FALLBACK = {
@@ -895,6 +898,42 @@ function setView(view) {
     } else if (isRestoringFromHistory) {
         console.log('[setView] ⏭️ Restaurando do histórico - NÃO registrando novamente');
     }
+}
+
+function openLandscapeTrackPanel() {
+    if (!window.matchMedia(LANDSCAPE_MOBILE_QUERY).matches) return;
+    document.body.classList.add('landscape-track-panel-open');
+    document.body.classList.add('landscape-controls-visible');
+    clearTimeout(landscapeControlsTimer);
+    landscapeControlsTimer = null;
+}
+
+function closeLandscapeTrackPanel(showControls = false) {
+    document.body.classList.remove('landscape-track-panel-open');
+    if (showControls) {
+        showLandscapeControls();
+    } else if (!window.matchMedia(LANDSCAPE_MOBILE_QUERY).matches) {
+        hideLandscapeControls();
+    }
+}
+
+let landscapeControlsTimer = null;
+
+function hideLandscapeControls() {
+    if (document.body.classList.contains('landscape-track-panel-open')) return;
+    document.body.classList.remove('landscape-controls-visible');
+    clearTimeout(landscapeControlsTimer);
+    landscapeControlsTimer = null;
+}
+
+function showLandscapeControls() {
+    if (!window.matchMedia(LANDSCAPE_MOBILE_QUERY).matches) return;
+
+    document.body.classList.add('landscape-controls-visible');
+    clearTimeout(landscapeControlsTimer);
+    landscapeControlsTimer = document.body.classList.contains('landscape-track-panel-open')
+        ? null
+        : setTimeout(hideLandscapeControls, 3500);
 }
 
 
@@ -4338,6 +4377,7 @@ async function selectPlaylistForVisualization(index, startPlaying = false) {
         // Fechar modal ANTES de atualizar sidebar
         console.log('[SelectPlaylist] Fechando modal...');
         closePlaylistsModal();
+        openLandscapeTrackPanel();
         
         // Se era primeira vez (no init), carregar primeiro vídeo
         if (!player.ytReady) {
@@ -5962,6 +6002,7 @@ async function selectArtist(artist) {
         
         console.log('[SelectArtist] Fechando modal de artistas...');
         closeArtistsModal();
+        openLandscapeTrackPanel();
         
         console.log('[SelectArtist] View de artista ativa. Histórico registrado automaticamente');
         sidebarHistory.updateButtons();
@@ -7009,7 +7050,7 @@ function updateProgressBar() {
         }
 
         // Atualizar visual do preenchimento via variável CSS (sempre atualizar para refletir posição)
-        progressBar.style.setProperty('--progress-bar-fill', `${Math.min(100, Math.max(0, percentage))}% 100%`);
+        progressBar.style.setProperty('--progress-bar-fill', `${Math.min(100, Math.max(0, percentage))}% 3px`);
 
         // Mostrar preenchimento apenas enquanto a música estiver tocando
         if (player.isPlaying && duration > 0) {
@@ -7912,7 +7953,7 @@ function setupEventListeners() {
     // Eventos suportados:
     // - input: Dispara continuamente enquanto arrasta (progressDragging = true)
     // - change: Dispara ao soltar (progressDragging = false, executa seek)
-    // - pointerdown/up: Captura robusta cross-browser (mouse, touch, pen)
+    // - pointerdown/up/cancel: Captura robusta cross-browser (mouse, touch, pen)
     // 
     // ⛔ O QUE QUEBRARIA:
     // ❌ Remover event listeners
@@ -7934,20 +7975,25 @@ function setupEventListeners() {
         });
 
         // Pointer events para captura mais robusta (mouse/touch/pen)
-        progressBar.addEventListener('pointerdown', () => { progressDragging = true; });
-        // pointerup no próprio controle
-        progressBar.addEventListener('pointerup', (e) => {
-            progressDragging = false;
-            // garantir commit
-            onProgressChange({ target: progressBar });
-        });
-        // Caso o usuário solte fora do controle
-        document.addEventListener('pointerup', () => {
-            if (progressDragging) {
-                progressDragging = false;
-                if (progressBar) onProgressChange({ target: progressBar });
+        progressBar.addEventListener('pointerdown', (event) => {
+            progressDragging = true;
+            if (typeof progressBar.setPointerCapture === 'function') {
+                progressBar.setPointerCapture(event.pointerId);
             }
         });
+
+        const finishProgressInteraction = () => {
+            if (!progressDragging) return;
+            progressDragging = false;
+            onProgressChange({ target: progressBar });
+        };
+
+        // pointerup no próprio controle
+        progressBar.addEventListener('pointerup', finishProgressInteraction);
+        progressBar.addEventListener('pointercancel', finishProgressInteraction);
+        // Caso o usuário solte fora do controle
+        document.addEventListener('pointerup', finishProgressInteraction);
+        document.addEventListener('pointercancel', finishProgressInteraction);
     }
 
     // Criar playlist (sidebar)
@@ -7999,6 +8045,68 @@ function setupEventListeners() {
     // 5️⃣ more_vert (opções do item)
     // ============================================================================
     const overlayLegendas = document.querySelector('.overlay-layer-legendas');
+    const overlayLayer = document.querySelector('.overlay-layer');
+    const landscapeControlsTrigger = document.querySelector('.landscape-controls-trigger');
+    const landscapeMobile = window.matchMedia(LANDSCAPE_MOBILE_QUERY);
+    if (overlayLayer) {
+        overlayLayer.addEventListener('pointerdown', (event) => {
+            if (!landscapeMobile.matches) return;
+            event.preventDefault();
+            event.stopPropagation();
+            showLandscapeControls();
+        });
+    }
+
+    if (landscapeControlsTrigger) {
+        landscapeControlsTrigger.addEventListener('pointerdown', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            showLandscapeControls();
+        });
+        landscapeControlsTrigger.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            showLandscapeControls();
+        });
+    }
+
+    if (overlayLegendas) {
+        overlayLegendas.addEventListener('pointerdown', () => {
+            if (landscapeMobile.matches) showLandscapeControls();
+        });
+    }
+
+    const handleLandscapeMediaChange = (event) => {
+        if (!event.matches) {
+            hideLandscapeControls();
+            closeLandscapeTrackPanel();
+        }
+    };
+    if (typeof landscapeMobile.addEventListener === 'function') {
+        landscapeMobile.addEventListener('change', handleLandscapeMediaChange);
+    } else {
+        landscapeMobile.addListener(handleLandscapeMediaChange);
+    }
+
+    window.addEventListener('orientationchange', hideLandscapeControls);
+    window.addEventListener('orientationchange', closeLandscapeTrackPanel);
+
+    const landscapeCatalogBackBtn = document.getElementById('landscapeCatalogBackBtn');
+    if (landscapeCatalogBackBtn) {
+        landscapeCatalogBackBtn.addEventListener('click', () => {
+            if (navigationContext.currentView?.type === 'artist') {
+                openArtistsModal();
+            } else {
+                openPlaylistsModal();
+            }
+        });
+    }
+
+    const landscapeTrackPanelCloseBtn = document.getElementById('landscapeTrackPanelCloseBtn');
+    if (landscapeTrackPanelCloseBtn) {
+        landscapeTrackPanelCloseBtn.addEventListener('click', () => closeLandscapeTrackPanel(true));
+    }
+
     if (overlayLegendas) {
         const legendButtons = overlayLegendas.querySelectorAll('button');
         
@@ -8106,7 +8214,7 @@ function onProgressInput(event) {
     document.getElementById('timeCurrent').textContent = formatTime(seconds);
     player.currentTime = seconds;
     // Atualizar visual imediato do preenchimento
-    progressBar.style.setProperty('--progress-bar-fill', `${Math.min(100, Math.max(0, value))}% 100%`);
+    progressBar.style.setProperty('--progress-bar-fill', `${Math.min(100, Math.max(0, value))}% 3px`);
     // Se possível, seek em tempo real para maior fluidez (cauteloso)
     if (player.ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function' && duration > 0) {
         ytPlayer.seekTo(seconds, true);

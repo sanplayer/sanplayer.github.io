@@ -39,7 +39,7 @@
       <meta name="twitter:image" content="https://sanplayer.github.io/icons/og-image.webp">
 
       <link rel="stylesheet" href="/css/app-gate.css">
-      <script src="/js/app-gate.js"></script>
+      <!--<script src="/js/app-gate.js"></script>-->
    </head>
    <body>
       <header class="app-header">
@@ -143,6 +143,11 @@
             <div class="video-wrapper">
                <div id="player" class="player-embed"></div>
                <div class="overlay-layer"></div>
+               <button type="button" class="landscape-controls-trigger" aria-label="Mostrar controles" title="Mostrar controles">
+                  <svg class="icon" aria-hidden="true">
+                     <use href="/icons/package.svg#more-vert-case"></use>
+                  </svg>
+               </button>
                <!-- LEGENDAS -->
                <div class="overlay-layer-legendas">
                   <!-- Botões à esquerda -->
@@ -207,6 +212,21 @@
                      <svg class="icon">
                         <use href="/icons/package.svg#arrow-forward-case"></use>
                      </svg>
+                  </button>
+               </div>
+               <div class="landscape-panel-actions">
+                  <button class="sidebar-nav-btn" id="landscapeCatalogBackBtn" title="Voltar para artistas ou playlists"
+                     aria-label="Voltar para artistas ou playlists">
+                     <svg class="icon">
+                        <use href="/icons/package.svg#arrow-back-case"></use>
+                     </svg>
+                  </button>
+                  <button class="sidebar-nav-btn landscape-panel-close" id="landscapeTrackPanelCloseBtn" title="Fechar lista de vídeos"
+                     aria-label="Fechar lista de vídeos">
+                     <svg class="icon">
+                        <use href="/icons/package.svg#close-case"></use>
+                     </svg>
+                     <span>Fechar</span>
                   </button>
                </div>
             </div>
@@ -813,7 +833,7 @@
                </div>
             </div>
             <div class="modal-footer">
-               <p class="copyright-text">Última atualização: Junho de 2026</p>
+               <p class="copyright-text">Última atualização: Dezembro de 2026</p>
             </div>
             <button class="modal-close-footer" type="button" onclick="closeModalWithAnimation('termsModal')">Fechar</button>
          </div>
