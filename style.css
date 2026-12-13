@@ -3076,6 +3076,7 @@ LANDSCAPE CONFIG
         opacity: 1;
         pointer-events: auto;
         transform: translateY(0);
+        padding-right: 5px; /*teste*/
     }
     body.landscape-controls-visible .app-player-footer {
         opacity: 1;
