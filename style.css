@@ -3630,7 +3630,7 @@ screen and (orientation: landscape) and (max-height: 600px) and (hover: none) {
         
     }
 
-    .overlay-buttons-left button:nth-child(n+2) {
+    .overlay-buttons-left button:nth-child(n+4) {
         display: none;
     }
 
