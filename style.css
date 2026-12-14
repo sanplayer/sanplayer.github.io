@@ -3684,7 +3684,7 @@ screen and (orientation: landscape) and (max-height: 600px) and (hover: none) {
         width: var(--landscape-panel-width);
         max-width: 80vw;
         height: 100dvh;
-        padding: calc(var(--safe-area-top) + 0px) calc(var(--safe-area-right) + 0px) calc(var(--safe-area-bottom) + 0px) calc(var(--safe-area-left) + 0px);
+        padding: calc(var(--safe-area-top) + 0px) calc(var(--safe-area-right) + 0px) calc(var(--safe-area-bottom) + 0px) 0px;
         overflow: hidden;
         background: var(--bg-main);
         border-left: 1px solid rgba(255, 255, 255, 0.14);
