@@ -7038,10 +7038,26 @@ function updateShuffleButton() {
 // ============================================================================
 
 function updateProgressBar() {
-    const duration = player.currentDuration || 0;
-    const current = player.currentTime || 0;
-    const percentage = duration > 0 ? (current / duration) * 100 : 0;
+    const liveDuration = ytPlayer && typeof ytPlayer.getDuration === 'function'
+        ? ytPlayer.getDuration()
+        : 0;
+    const liveCurrent = ytPlayer && typeof ytPlayer.getCurrentTime === 'function'
+        ? ytPlayer.getCurrentTime()
+        : 0;
+    const duration = liveDuration > 0 ? liveDuration : (player.currentDuration || 0);
     const progressBar = document.getElementById('progressBar');
+    let current = liveDuration > 0 && typeof ytPlayer.getCurrentTime === 'function'
+        ? liveCurrent
+        : (player.currentTime || 0);
+
+    if (duration > 0) player.currentDuration = duration;
+    if (typeof ytPlayer.getCurrentTime === 'function') player.currentTime = current;
+
+    let percentage = duration > 0 ? (current / duration) * 100 : 0;
+    if (progressDragging && progressBar) {
+        percentage = Number(progressBar.value) || 0;
+        current = (duration * percentage) / 100;
+    }
 
     if (progressBar) {
         // Não sobrescrever o valor enquanto o usuário está interagindo (arrastando)
@@ -8108,38 +8124,42 @@ function setupEventListeners() {
     }
 
     if (overlayLegendas) {
-        const legendButtons = overlayLegendas.querySelectorAll('button');
-        
-        // Botão 1: Ver artistas
-        if (legendButtons[0]) {
-            legendButtons[0].addEventListener('click', (e) => {
+        const overlayArtistsBtn = document.getElementById('overlayArtistsBtn');
+        const overlayPlaylistsBtn = document.getElementById('overlayPlaylistsBtn');
+        const overlayCreatePlaylistBtn = document.getElementById('overlayCreatePlaylistBtn');
+        const overlayShareBtn = document.getElementById('overlayShareBtn');
+        const overlayOptionsBtn = document.getElementById('overlayOptionsBtn');
+
+        // Ver artistas
+        if (overlayArtistsBtn) {
+            overlayArtistsBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 openArtistsModal();
             });
         }
-        
-        // Botão 2: Ver playlists (abre modal de playlists)
-        if (legendButtons[1]) {
-            legendButtons[1].addEventListener('click', (e) => {
+
+        // Ver playlists (abre modal de playlists)
+        if (overlayPlaylistsBtn) {
+            overlayPlaylistsBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 openPlaylistsModal();
             });
         }
-        
-        // Botão 3: Criar nova playlist
-        if (legendButtons[2]) {
-            legendButtons[2].addEventListener('click', (e) => {
+
+        // Criar nova playlist
+        if (overlayCreatePlaylistBtn) {
+            overlayCreatePlaylistBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 openCreatePlaylistModal();
             });
         }
-        
-        // Botão 4: Compartilhar vídeo em preview
-        if (legendButtons[3]) {
-            legendButtons[3].addEventListener('click', (e) => {
+
+        // Compartilhar vídeo em preview
+        if (overlayShareBtn) {
+            overlayShareBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 const currentVideo = getCurrentPlayingVideo();
@@ -8147,10 +8167,10 @@ function setupEventListeners() {
                 handleShare(currentVideo);
             });
         }
-        
-        // Botão 5: Opções do item (mais_vert)
-        if (legendButtons[4]) {
-            legendButtons[4].addEventListener('click', (e) => {
+
+        // Opções do item (mais_vert)
+        if (overlayOptionsBtn) {
+            overlayOptionsBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 
