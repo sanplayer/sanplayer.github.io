@@ -933,7 +933,7 @@ function showLandscapeControls() {
     clearTimeout(landscapeControlsTimer);
     landscapeControlsTimer = document.body.classList.contains('landscape-track-panel-open')
         ? null
-        : setTimeout(hideLandscapeControls, 3500);
+        : setTimeout(hideLandscapeControls, 10000);
 }
 
 
