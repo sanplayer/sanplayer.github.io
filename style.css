@@ -3025,7 +3025,7 @@ LANDSCAPE CONFIG
         max-width: 80vw;
         height: 100dvh;
         /*teste*/
-        /*padding: calc(var(--safe-area-top) + 8px) calc(var(--safe-area-right) + 8px) calc(var(--safe-area-bottom) + 8px) calc(var(--safe-area-left) + 8px);*/
+        padding: calc(var(--safe-area-top) + 5px) calc(var(--safe-area-right) + 5px) calc(var(--safe-area-bottom) + 5px) calc(var(--safe-area-left) + 5px);
         overflow: hidden;
         background: var(--bg-main);
         border-left: 1px solid rgba(255, 255, 255, 0.14);
