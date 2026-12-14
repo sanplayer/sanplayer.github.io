@@ -2687,6 +2687,7 @@ button:active { background: var(--feedback-color); }
 }
 .modal.show .modal-content {
     animation: modalBottomSheetEnter 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    padding: calc(var(--safe-area-top) + 10px) calc(var(--safe-area-right) + 10px) calc(var(--safe-area-bottom) + 10px) calc(var(--safe-area-left) + 10px);
 }
 
 /* Overrides para Bottom-Sheet específico */
@@ -2760,8 +2761,6 @@ button:active { background: var(--feedback-color); }
     opacity: 1;
     pointer-events: auto;
     animation: backdropFadeIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-    padding-left: var(--safe-area-left);
-    padding-right: var(--safe-area-right);
 }
 
 /* HEADER / BODY (estrutura interna, sem movimento) */
@@ -3029,7 +3028,8 @@ LANDSCAPE CONFIG
         width: var(--landscape-panel-width);
         max-width: 80vw;
         height: 100dvh;
-        padding: calc(var(--safe-area-top) + 0px) calc(var(--safe-area-right) + 0px) calc(var(--safe-area-bottom) + 0px) 0px;
+        /*teste*/
+        /*padding: calc(var(--safe-area-top) + 8px) calc(var(--safe-area-right) + 8px) calc(var(--safe-area-bottom) + 8px) calc(var(--safe-area-left) + 8px);*/
         overflow: hidden;
         background: var(--bg-main);
         border-left: 1px solid rgba(255, 255, 255, 0.14);
