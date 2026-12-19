@@ -2,13 +2,26 @@ function normalizeText(value = '') {
   return String(value).trim();
 }
 
-const CANONICAL_SHARE_HOST = 'https://sanplayer-server.onrender.com';
+const CANONICAL_SHARE_HOST = 'https://sanplayer.github.io';
 
 function getShareBaseUrl() {
-  // 🔗 SEMPRE usar domínio canônico para compartilhamento
-  // Mesmo quando navegando em sanplayer.github.io, links compartilhados
-  // apontam para sanplayer-server.onrender.com (que redireciona usuarios)
   return CANONICAL_SHARE_HOST;
+}
+
+function getShareSlug(value = '') {
+  return normalizeText(value)
+    .toLowerCase()
+    .replace(/\s+/g, '-')
+    .replace(/[\/\\]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^\.+|\.+$/g, '') || 'sem-nome';
+}
+
+function getVideoShareSlug(videoId = '') {
+  const id = normalizeText(videoId);
+  return /^[A-Za-z0-9_-]+$/.test(id)
+    ? id
+    : `~${Array.from(id, character => character.codePointAt(0).toString(16)).join('-')}`;
 }
 
 function buildShareUrl(videoId = '') {
@@ -87,7 +100,7 @@ function shareVideo(video, playlist) {
     return;
   }
 
-  const url = `${getShareBaseUrl()}/index.html?videoId=${encodeURIComponent(video.id)}`;
+  const url = `${getShareBaseUrl()}/share/video/${encodeURIComponent(getVideoShareSlug(video.id))}/`;
   const text = `Escutando: ${video.title} - ${video.artist} no SanPlayer`;
 
   nativeShare({
@@ -152,7 +165,8 @@ function sharePlaylist(playlist) {
   }
 
   const playlistName = playlist.title || playlist.name;
-  const url = `${getShareBaseUrl()}/index.html?playlistId=${encodeURIComponent(playlistName)}`;
+  const slug = getShareSlug(playlistName);
+  const url = `${getShareBaseUrl()}/share/playlist/${encodeURIComponent(slug)}/`;
   const text = `Playlist: ${playlistName}`;
 
   nativeShare({
@@ -174,7 +188,8 @@ function shareArtist(artist) {
     return false;
   }
 
-  const url = `${getShareBaseUrl()}/index.html?artistId=${encodeURIComponent(artist.name)}`;
+  const slug = getShareSlug(artist.name);
+  const url = `${getShareBaseUrl()}/share/artist/${encodeURIComponent(slug)}/`;
   const text = `Artista: ${artist.name}`;
 
   nativeShare({
@@ -215,7 +230,7 @@ function shareItem(index, getCurrentViewVideos) {
   }
   
   const text = `Escutando: ${video.title} - ${video.artist} no SanPlayer`;
-  const url = `${getShareBaseUrl()}/index.html?videoId=${encodeURIComponent(video.id)}`;
+  const url = `${getShareBaseUrl()}/share/video/${encodeURIComponent(getVideoShareSlug(video.id))}/`;
   
   // 🔥 Usar função central nativeShare()
   nativeShare({
