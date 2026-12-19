@@ -34,7 +34,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -R index.html app.js style.css service-worker.js manifest.json adapters assets covers css data icons js media screenshots shortcuts apk .well-known _site/
-          npm run generate:share
+          node scripts/generate-share-pages.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
