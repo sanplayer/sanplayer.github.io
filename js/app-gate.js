@@ -1,4 +1,4 @@
-const APK_VERSION = '1.0.3.9';
+const APK_VERSION = '1.0.3.23';
 const APK_DOWNLOAD = {
     url: `/apk/SanPlayer_v${APK_VERSION}.apk`,
     filename: `SanPlayer_v${APK_VERSION}.apk`
