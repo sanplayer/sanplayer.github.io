@@ -221,6 +221,82 @@ function getVideoIdFromSharePath(pathname) {
     return codePoints.map(codePoint => String.fromCodePoint(codePoint)).join('');
 }
 
+function getSharedCollectionRoute(pathname) {
+    const match = pathname.match(/^\/share\/(playlist|artist)\/([^/]+)\/?$/);
+    if (!match) return null;
+
+    return {
+        type: match[1],
+        slug: decodeURIComponent(match[2])
+    };
+}
+
+function normalizeShareRouteSlug(value = '') {
+    return String(value)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '-')
+        .replace(/[\/\\]+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^\.+|\.+$/g, '') || 'sem-nome';
+}
+
+async function addSharedRouteParams(url, searchParams) {
+    const sharedVideoId = getVideoIdFromSharePath(url.pathname);
+    if (sharedVideoId && !searchParams.has('videoId')) {
+        searchParams.set('videoId', sharedVideoId);
+        console.log('[WarmStart] 🎬 ID do vídeo extraído da rota compartilhada:', sharedVideoId);
+        return;
+    }
+
+    const route = getSharedCollectionRoute(url.pathname);
+    if (!route) return;
+
+    if (route.type === 'playlist' && !searchParams.has('playlistId')) {
+        if (player.playlistsIndex.length === 0) {
+            await loadPlaylistsIndex();
+        }
+
+        const playlist = player.playlistsIndex.find(item =>
+            normalizeShareRouteSlug(item.title || item.name) === route.slug
+        );
+
+        if (!playlist) {
+            console.warn('[WarmStart] Playlist compartilhada não encontrada:', route.slug);
+            showToast(`Playlist compartilhada não encontrada: "${route.slug}"`);
+            return;
+        }
+
+        searchParams.set('playlistId', playlist.title || playlist.name);
+        console.log('[WarmStart] 📚 Playlist extraída da rota compartilhada:', playlist.title || playlist.name);
+        return;
+    }
+
+    if (route.type === 'artist' && !searchParams.has('artistId')) {
+        const allPlaylists = await loadAllPlaylists();
+        const artistNames = new Set();
+
+        allPlaylists.forEach(playlist => {
+            playlist.videos?.forEach(video => {
+                if (video.artist) artistNames.add(video.artist);
+            });
+        });
+
+        const artistName = Array.from(artistNames)
+            .sort()
+            .find(name => normalizeShareRouteSlug(name) === route.slug);
+
+        if (!artistName) {
+            console.warn('[WarmStart] Artista compartilhado não encontrado:', route.slug);
+            showToast(`Artista compartilhado não encontrado: "${route.slug}"`);
+            return;
+        }
+
+        searchParams.set('artistId', artistName);
+        console.log('[WarmStart] 🎤 Artista extraído da rota compartilhada:', artistName);
+    }
+}
+
 // ============================================================================
 // 🎯 CALLBACK DE ANDROID - Chamado em onNewIntent (warm start)
 // ============================================================================
@@ -231,7 +307,8 @@ function getVideoIdFromSharePath(pathname) {
  * 
  * Parâmetro newUrl é opcional:
  * - newUrl = null/undefined → warm start vazio, apenas sincronizar UI
- * - newUrl = "index.html?videoId=..." ou "/share/video/{id}/" → link compartilhado
+ * - newUrl = "index.html?videoId=..." ou "/share/{video|playlist|artist}/{slug}/"
+ *   → link compartilhado
  * 
  * Comportamento esperado:
  * - Audio continua tocando (MediaSession API no Android)
@@ -240,7 +317,7 @@ function getVideoIdFromSharePath(pathname) {
  * - Se há URL compartilhada: reprocessar a rota
  * - Se vazio: apenas chamar refreshPlayerUI() para sincronizar UI com estado
  */
-window.onWarmStartResume = function(newUrl = null) {
+window.onWarmStartResume = async function(newUrl = null) {
     console.log('[WarmStart] 🎯 onWarmStartResume() chamado pelo Android');
     console.log('[WarmStart] 📡 Parâmetro newUrl:', newUrl || '(none)');
     
@@ -261,12 +338,7 @@ window.onWarmStartResume = function(newUrl = null) {
         try {
             const url = new URL(newUrl, window.location.origin);
             const searchParams = url.searchParams;
-            const sharedVideoId = getVideoIdFromSharePath(url.pathname);
-
-            if (sharedVideoId && !searchParams.has('videoId')) {
-                searchParams.set('videoId', sharedVideoId);
-                console.log('[WarmStart] 🎬 ID do vídeo extraído da rota compartilhada:', sharedVideoId);
-            }
+            await addSharedRouteParams(url, searchParams);
 
             const serializedParams = searchParams.toString();
             const newParams = serializedParams ? `?${serializedParams}` : '';
@@ -329,7 +401,7 @@ window.onWarmStartResume = function(newUrl = null) {
                 
                 console.log('[WarmStart] 🔄 Chamando resolveInitialTrack para processar rota nova...');
                 
-                resolveInitialTrack().then(result => {
+                resolveInitialTrack().then(async result => {
                     console.log('[WarmStart] 📊 resolveInitialTrack() retornou:', result);
                     
                     // Se há trackId para tocar (não é modal-only)
@@ -349,6 +421,24 @@ window.onWarmStartResume = function(newUrl = null) {
                             console.log('[WarmStart] ▶️ Vídeo diferente - trocando para:', result.trackId);
                             playTrackById(result.trackId);
                         }
+                    } else if (hasPlaylistId) {
+                        const playlistId = searchParams.get('playlistId');
+                        const playlistIndex = player.playlistsIndex.findIndex(item => {
+                            const name = (item.name || '').trim();
+                            const title = (item.title || '').trim();
+                            return name.toLowerCase() === playlistId.toLowerCase() ||
+                                title.toLowerCase() === playlistId.toLowerCase();
+                        });
+
+                        if (playlistIndex >= 0) {
+                            await selectPlaylistForVisualization(playlistIndex, false);
+                        } else {
+                            console.warn('[WarmStart] Playlist não encontrada no índice:', playlistId);
+                            showToast(`Playlist "${playlistId}" não encontrada`);
+                            refreshPlayerUI();
+                        }
+                    } else if (hasArtistId) {
+                        await selectArtist(searchParams.get('artistId'));
                     } else {
                         // Modal-only ou sem track
                         console.log('[WarmStart] 📋 Modal ou sem track - apenas sincronizar UI');
