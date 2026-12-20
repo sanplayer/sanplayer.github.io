@@ -101,7 +101,7 @@ function shareVideo(video, playlist) {
   }
 
   const url = `${getShareBaseUrl()}/share/video/${encodeURIComponent(getVideoShareSlug(video.id))}/`;
-  const text = `🎬: ${video.title} - ${video.artist} no SanPlayer`;
+  const text = `🎥 ${video.title} - ${video.artist} no SanPlayer`;
 
   nativeShare({
     title: 'SanPlayer',
