@@ -5618,7 +5618,10 @@ function openItemOptionsModal(index) {
     const shareRow = renderOptionRow({
         icon: 'share',
         text: 'Compartilhar',
-        onClick: () => shareItem(currentKebabIndex, getCurrentViewVideos)
+        onClick: () => {
+            shareItem(currentKebabIndex, getCurrentViewVideos);
+            closeItemOptionsModal();
+        }
     });
     fragment.appendChild(shareRow);
 
@@ -5737,7 +5740,10 @@ function openItemOptionsModalFromPlayer(video) {
     const shareRow = renderOptionRow({
         icon: 'share',
         text: 'Compartilhar',
-        onClick: () => shareItem(player.currentVideoIndex, getCurrentViewVideos)
+        onClick: () => {
+            shareItem(player.currentVideoIndex, getCurrentViewVideos);
+            closeItemOptionsModal();
+        }
     });
     fragment.appendChild(shareRow);
 
