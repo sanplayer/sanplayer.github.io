@@ -2,7 +2,7 @@
 // SERVICE WORKER - SanPlayer PWA
 // ============================================================================
 
-const CACHE_NAME = 'sanplayer-v1.0.3.20';
+const CACHE_NAME = 'sanplayer-v1.0.3.21';
 const URLS_TO_CACHE = [
     '/index.html',
     '/style.css',

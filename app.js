@@ -199,6 +199,28 @@ const isWarmStart = () => {
 // Será chamado depois que player for inicializado
 let APP_IS_WARM_START = null;
 
+function getVideoIdFromSharePath(pathname) {
+    const match = pathname.match(/^\/share\/video\/([^/]+)\/?$/);
+    if (!match) return null;
+
+    const slug = match[1];
+    if (!slug.startsWith('~')) {
+        return /^[A-Za-z0-9_-]+$/.test(slug) ? slug : null;
+    }
+
+    const encodedCodePoints = slug.slice(1).split('-');
+    if (encodedCodePoints.some(codePoint => !/^[0-9a-f]+$/i.test(codePoint))) {
+        return null;
+    }
+
+    const codePoints = encodedCodePoints.map(codePoint => parseInt(codePoint, 16));
+    if (codePoints.some(codePoint => codePoint > 0x10ffff)) {
+        return null;
+    }
+
+    return codePoints.map(codePoint => String.fromCodePoint(codePoint)).join('');
+}
+
 // ============================================================================
 // 🎯 CALLBACK DE ANDROID - Chamado em onNewIntent (warm start)
 // ============================================================================
@@ -209,7 +231,7 @@ let APP_IS_WARM_START = null;
  * 
  * Parâmetro newUrl é opcional:
  * - newUrl = null/undefined → warm start vazio, apenas sincronizar UI
- * - newUrl = "index.html?videoId=..." → link compartilhado, reprocessar rota
+ * - newUrl = "index.html?videoId=..." ou "/share/video/{id}/" → link compartilhado
  * 
  * Comportamento esperado:
  * - Audio continua tocando (MediaSession API no Android)
@@ -239,7 +261,15 @@ window.onWarmStartResume = function(newUrl = null) {
         try {
             const url = new URL(newUrl, window.location.origin);
             const searchParams = url.searchParams;
-            const newParams = url.search; // Ex: "?videoId=xyz123"
+            const sharedVideoId = getVideoIdFromSharePath(url.pathname);
+
+            if (sharedVideoId && !searchParams.has('videoId')) {
+                searchParams.set('videoId', sharedVideoId);
+                console.log('[WarmStart] 🎬 ID do vídeo extraído da rota compartilhada:', sharedVideoId);
+            }
+
+            const serializedParams = searchParams.toString();
+            const newParams = serializedParams ? `?${serializedParams}` : '';
             
             console.log('[WarmStart] 🔧 New routing params:', newParams);
             
@@ -903,6 +933,7 @@ function setView(view) {
 function openLandscapeTrackPanel() {
     if (!window.matchMedia(LANDSCAPE_MOBILE_QUERY).matches) return;
     document.body.classList.add('landscape-track-panel-open');
+    scheduleYouTubePlayerSizeSync();
     document.body.classList.add('landscape-controls-visible');
     clearTimeout(landscapeControlsTimer);
     landscapeControlsTimer = null;
@@ -910,6 +941,7 @@ function openLandscapeTrackPanel() {
 
 function closeLandscapeTrackPanel(showControls = false) {
     document.body.classList.remove('landscape-track-panel-open');
+    scheduleYouTubePlayerSizeSync();
     if (showControls) {
         showLandscapeControls();
     } else if (!window.matchMedia(LANDSCAPE_MOBILE_QUERY).matches) {
@@ -6198,6 +6230,59 @@ function loadVideo(video) {
     persistPlayerState();
 }
 
+let lastYouTubePlayerSize = null;
+let youtubePlayerSizeTimeout = null;
+let youtubePlayerResizeObserver = null;
+
+function getYouTubePlayerSize() {
+    const playerElement = document.getElementById('player');
+    if (!playerElement) return null;
+
+    const rect = playerElement.getBoundingClientRect();
+    const width = Math.round(rect.width);
+    const height = Math.round(rect.height);
+
+    return width > 0 && height > 0 ? { width, height } : null;
+}
+
+function syncYouTubePlayerSize() {
+    if (!ytPlayer || typeof ytPlayer.setSize !== 'function') return;
+
+    const size = getYouTubePlayerSize();
+    if (!size ||
+        (lastYouTubePlayerSize &&
+            lastYouTubePlayerSize.width === size.width &&
+            lastYouTubePlayerSize.height === size.height)) {
+        return;
+    }
+
+    ytPlayer.setSize(size.width, size.height);
+    lastYouTubePlayerSize = size;
+}
+
+function scheduleYouTubePlayerSizeSync() {
+    clearTimeout(youtubePlayerSizeTimeout);
+    youtubePlayerSizeTimeout = setTimeout(() => {
+        youtubePlayerSizeTimeout = null;
+        syncYouTubePlayerSize();
+    }, 100);
+}
+
+function observeYouTubePlayerSize() {
+    if (youtubePlayerResizeObserver) {
+        youtubePlayerResizeObserver.disconnect();
+        youtubePlayerResizeObserver = null;
+    }
+
+    const playerElement = document.getElementById('player');
+    if (!playerElement || typeof ResizeObserver === 'undefined') return;
+
+    youtubePlayerResizeObserver = new ResizeObserver(scheduleYouTubePlayerSizeSync);
+    youtubePlayerResizeObserver.observe(playerElement);
+}
+
+window.addEventListener('resize', scheduleYouTubePlayerSizeSync);
+
 function onYouTubeIframeAPIReady() {
     if (ytPlayerInitialized) return;
     
@@ -6219,11 +6304,17 @@ function onYouTubeIframeAPIReady() {
     }
 
     ytPlayerInitialized = true;
+    lastYouTubePlayerSize = null;
+    if (youtubePlayerResizeObserver) {
+        youtubePlayerResizeObserver.disconnect();
+        youtubePlayerResizeObserver = null;
+    }
 
     try {
+        const playerSize = getYouTubePlayerSize() || { width: 640, height: 390 };
         ytPlayer = new YT.Player('player', {
-            height: '100%',
-            width: '100%',
+            height: playerSize.height,
+            width: playerSize.width,
             videoId: pendingCueVideoId ||
                 player.currentPlaylist?.videos?.[player.currentVideoIndex]?.id ||
                 '',
@@ -6262,6 +6353,8 @@ function onPlayerReady(event) {
     ytPlayer = readyPlayer;
     player.ytReady = true;
     MediaBridge.attachPlayer(ytPlayer);
+    syncYouTubePlayerSize();
+    observeYouTubePlayerSize();
 
     // 🔥 REAPLICAR O VÍDEO CORRETO
     const videoIdToCue = pendingCueVideoId ||
