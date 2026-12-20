@@ -229,7 +229,7 @@ function shareItem(index, getCurrentViewVideos) {
     return;
   }
   
-  const text = `🎬: ${video.title} - ${video.artist} no SanPlayer`;
+  const text = `🎬 ${video.title} - ${video.artist} no SanPlayer`;
   const url = `${getShareBaseUrl()}/share/video/${encodeURIComponent(getVideoShareSlug(video.id))}/`;
   
   // 🔥 Usar função central nativeShare()
