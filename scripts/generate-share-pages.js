@@ -114,7 +114,11 @@ function renderPage({
   title,
   description,
   image,
+  imageWidth,
+  imageHeight,
   fallbackImage,
+  fallbackImageWidth,
+  fallbackImageHeight,
   canonicalUrl,
   destinationUrl,
 }) {
@@ -124,6 +128,14 @@ function renderPage({
   const safeFallbackImage = fallbackImage ? escapeHtml(fallbackImage) : null;
   const safeCanonical = escapeHtml(canonicalUrl);
   const safeDestination = escapeHtml(destinationUrl);
+  const imageDimensions = imageWidth && imageHeight
+    ? `  <meta property="og:image:width" content="${imageWidth}">\n  <meta property="og:image:height" content="${imageHeight}">\n`
+    : '';
+  const fallbackImageTags = safeFallbackImage
+    ? `  <meta property="og:image" content="${safeFallbackImage}">\n  <meta property="og:image:secure_url" content="${safeFallbackImage}">\n${fallbackImageWidth && fallbackImageHeight
+      ? `  <meta property="og:image:width" content="${fallbackImageWidth}">\n  <meta property="og:image:height" content="${fallbackImageHeight}">\n`
+      : ''}`
+    : '';
 
   return `<!doctype html>
 <html lang="pt-BR">
@@ -136,8 +148,7 @@ function renderPage({
   <meta property="og:description" content="${safeDescription}">
   <meta property="og:image" content="${safeImage}">
   <meta property="og:image:secure_url" content="${safeImage}">
-${safeFallbackImage ? `  <meta property="og:image" content="${safeFallbackImage}">\n  <meta property="og:image:secure_url" content="${safeFallbackImage}">\n` : ''}\
-  <meta property="og:url" content="${safeCanonical}">
+${imageDimensions}${fallbackImageTags}  <meta property="og:url" content="${safeCanonical}">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${safeTitle}">
@@ -217,7 +228,7 @@ for (const fileName of jsonFiles) {
 
 for (const video of [...videosById.values()].sort((a, b) => a.id.localeCompare(b.id))) {
   const image = `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/maxresdefault.jpg`;
-  const fallbackImage = `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/hqdefault.jpg`;
+  const fallbackImage = `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/mqdefault.jpg`;
   const destinationUrl = `${BASE_URL}/?videoId=${encodeURIComponent(video.id)}`;
 
   writePage('video', videoShareSlug(video.id), {
@@ -226,7 +237,11 @@ for (const video of [...videosById.values()].sort((a, b) => a.id.localeCompare(b
       ? `Escutando: ${video.title} - ${video.artist} no SanPlayer`
       : `Escutando: ${video.title} no SanPlayer`,
     image,
+    imageWidth: 1280,
+    imageHeight: 720,
     fallbackImage,
+    fallbackImageWidth: 320,
+    fallbackImageHeight: 180,
     destinationUrl,
   });
 }
