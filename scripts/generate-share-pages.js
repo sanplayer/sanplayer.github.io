@@ -234,8 +234,8 @@ for (const video of [...videosById.values()].sort((a, b) => a.id.localeCompare(b
   writePage('video', videoShareSlug(video.id), {
     title: artistNameForVideo(video) ? `${video.title} • ${video.artist}` : video.title,
     description: artistNameForVideo(video)
-      ? `Escutando: ${video.title} - ${video.artist} no SanPlayer`
-      : `Escutando: ${video.title} no SanPlayer`,
+      ? `Confira: ${video.title} - ${video.artist} no SanPlayer`
+      : `🔥: ${video.title} no SanPlayer`,
     image,
     imageWidth: 1280,
     imageHeight: 720,
