@@ -6415,6 +6415,7 @@ function onYouTubeIframeAPIReady() {
                 player.currentPlaylist?.videos?.[player.currentVideoIndex]?.id ||
                 '',
             playerVars: {
+                cc_load_policy: 0,
                 autoplay: 0,
                 controls: 1,
                 rel: 0,
