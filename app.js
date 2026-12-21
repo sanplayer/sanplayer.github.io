@@ -6417,7 +6417,7 @@ function onYouTubeIframeAPIReady() {
             playerVars: {
                 cc_load_policy: 0,
                 autoplay: 0,
-                controls: 1,
+                controls: 0,
                 rel: 0,
                 modestbranding: 1,
                 enablejsapi: 1,
