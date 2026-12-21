@@ -6422,6 +6422,8 @@ function onYouTubeIframeAPIReady() {
                 modestbranding: 1,
                 enablejsapi: 1,
                 origin: window.location.origin,
+                iv_load_policy: 3,
+                fs: 0,
             },
             events: {
                 onReady: onPlayerReady,
