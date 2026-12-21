@@ -25,7 +25,7 @@
     --font-xs: clamp(0.75rem, min(1.5vw, 2.6svh), 0.95rem);
     --font-mt: clamp(.938rem, min(2.5vw, 4.2svh), 1.3rem);
     --font-sm: clamp(.875rem, min(2vw, 3.5svh), 1.2rem);
-    --font-md: clamp(1.1rem, min(2.5vw, 4.2svh), 1.3rem);
+    --font-md: clamp(1rem, min(2.5vw, 4.2svh), 1.3rem);
     --font-lg: clamp(1.1rem, min(3vw, 5svh), 1.45rem);
     --font-xl: clamp(1.3rem, min(4vw, 7svh), 1.9rem);
     --gap-xs: clamp(0.25rem, min(1vw, 1.2svh), 0.5rem);
@@ -3902,7 +3902,8 @@ screen and (orientation: landscape) and (max-height: 600px) and (hover: none) {
 
     #playlistModal .cards-grid,
     #artistsModal .cards-grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        /*grid-template-columns: minmax(0, 1fr);*/
         gap: 6px;
         margin-top: 6px;
         padding: 0 2px 6px;
