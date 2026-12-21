@@ -1,11 +1,3 @@
-/*yt*/
-.fullscreen-controls-always-on {display: none}
-.ytwPlayerTopControlsLeftContent {display: none} /*info video top left*/
-.player-controls-middle {display: none} /*btn center video*/
-.ytPlayerProgressBarDragContainer {display: none} /*progress bar*/
-.watch-on-youtube-button {display: none} /*logo yt right*/
-.ytmFullscreenRelatedVideosEntryPointViewModelSingleThumbnail {display: none} /*mais videos*/
-
 :root {
     --font: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     --bg-main: #070708;
