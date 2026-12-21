@@ -6437,6 +6437,21 @@ function onYouTubeIframeAPIReady() {
 
 window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
 
+function blockCaptions(playerInstance) {
+    if (!playerInstance) return;
+
+    try {
+        if (typeof playerInstance.unloadModule === 'function') {
+            playerInstance.unloadModule('captions');
+        }
+        if (typeof playerInstance.setOption === 'function') {
+            playerInstance.setOption('captions', 'track', {});
+        }
+    } catch (error) {
+        console.warn('[YouTube] Não foi possível bloquear legendas:', error);
+    }
+}
+
 function onPlayerReady(event) {
     const readyPlayer = event?.target;
     if (!readyPlayer ||
@@ -6450,6 +6465,7 @@ function onPlayerReady(event) {
     ytPlayer = readyPlayer;
     player.ytReady = true;
     MediaBridge.attachPlayer(ytPlayer);
+    blockCaptions(readyPlayer);
     syncYouTubePlayerSize();
     observeYouTubePlayerSize();
 
@@ -6559,6 +6575,12 @@ function onPlayerStateChange(event) {
 
     // YT.State: -1 unstarted, 0 ended, 1 playing, 2 paused, 3 buffering, 5 cued
     if (state === YT.PlayerState.PLAYING) {
+        setTimeout(() => {
+            if (statePlayer === ytPlayer) {
+                blockCaptions(statePlayer);
+            }
+        }, 150);
+
         player.isPlaying = true;
         player.currentDuration = typeof statePlayer.getDuration === 'function'
             ? statePlayer.getDuration()
