@@ -3434,7 +3434,7 @@ MOBILE CONFIG - MAX 768PX
         top: 50%;
         left: 50%;
         width: 178%;
-        height: 122%;
+        
         transform: translate(-50%, -50%);
     }
 
