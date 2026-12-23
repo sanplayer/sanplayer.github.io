@@ -3342,7 +3342,7 @@ MOBILE CONFIG - MAX 768PX
         flex: 1 1 auto;
         min-height: 0;
         border-left: none;
-        /*background: var(--bg-surface);*/
+        background: var(--accent-roxo-dark);
     }
 
     .app-header {
