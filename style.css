@@ -666,7 +666,7 @@ button:active {
     padding-bottom: calc(var(--safe-area-bottom) + 10px);
     transition: transform var(--transition-base) ease;
     background: none;
-    z-index: var(--z-footer);
+    z-index: 0;
 }
 
 .app-player-footer.keyboard-open {
