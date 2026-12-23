@@ -585,7 +585,7 @@ button:active {
     border-left: 1px solid var(--border-rgba);
     flex: 0 0 clamp(260px, 28vw, 380px);
     overflow-y: auto;
-    background: #222;
+    background: #111;
 }
 
 .playlist-aside h2 {
