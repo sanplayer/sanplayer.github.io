@@ -825,6 +825,11 @@ button:active {
     text-overflow: clip;
     overflow: hidden;
     width: max-content;
+    will-change: transform;
+    padding-left: 100%;
+    overflow: visible;
+    display: inline-block;
+    white-space: nowrap;
 }
 
 .current-details .c-artist {
