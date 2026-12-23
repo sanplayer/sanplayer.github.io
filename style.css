@@ -585,7 +585,7 @@ button:active {
     border-left: 1px solid var(--border-rgba);
     flex: 0 0 clamp(260px, 28vw, 380px);
     overflow-y: auto;
-    background: #333;
+    background: var(--accent-roxo-dark);
 }
 
 .playlist-aside h2 {
@@ -666,7 +666,7 @@ button:active {
     padding-bottom: calc(var(--safe-area-bottom) + 10px);
     transition: transform var(--transition-base) ease;
     background: none;
-    z-index: 2;
+    z-index: 0;
 }
 
 .app-player-footer.keyboard-open {
@@ -3340,11 +3340,10 @@ MOBILE CONFIG - MAX 768PX
         flex-direction: column;
         position: relative;
         width: 100%;
-        flex: 1 1 0%;
+        flex: 1 1 auto;
         min-height: 0;
-        overflow: hidden;
         border-left: none;
-z        /*background: radial-gradient(circle,rgb(62, 3, 98) 0%, rgba(0, 0, 0, 0) 100%);*/
+        /*background: var(--bg-surface);*/
     }
 
     .app-header {
@@ -4003,6 +4002,6 @@ screen and (orientation: landscape) and (max-height: 600px) and (hover: none) {
         min-height: 48px;
         height: 48px;
         margin-top: 10px;
-        z-index: 0;
+        z-index: 2;
     }
 }
