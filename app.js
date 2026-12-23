@@ -2960,6 +2960,11 @@ async function initApp() {
     }
 
     console.log('[Init] 📱 Inicializando SanPlayer...');
+
+    // Keep the content area aligned with the actual header and player footer,
+    // including the warm-start paths that return before the full initialization.
+    setLayoutVars();
+    window.addEventListener('resize', setLayoutVars);
     
     // 🔄 DETECÇÃO DE WARM/COLD START - PRIMEIRA VEZ AQUI
     if (APP_IS_WARM_START === null) {
@@ -3157,11 +3162,6 @@ async function initApp() {
     setupMobileSearch();
     buildSearchIndex();
     setupSidbarMobile();
-
-    // Ajustes de layout dependentes do DOM (header/footer)
-    setLayoutVars();
-    // Atualizar quando a janela for redimensionada
-    window.addEventListener('resize', setLayoutVars);
 
     // Setup do teclado mobile com delay seguro para inicialização
     // Garante que o visualViewport tenha dados precisos
@@ -6421,7 +6421,7 @@ function onYouTubeIframeAPIReady() {
                 rel: 0,
                 modestbranding: 1,
                 enablejsapi: 1,
-                origin: window.location.origin,
+                origin: window.location.origin,  
             },
             events: {
                 onReady: onPlayerReady,

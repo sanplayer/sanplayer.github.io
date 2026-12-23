@@ -585,6 +585,7 @@ button:active {
     border-left: 1px solid var(--border-rgba);
     flex: 0 0 clamp(260px, 28vw, 380px);
     overflow-y: auto;
+    background: var(--accent-roxo-dark);
 }
 
 .playlist-aside h2 {
@@ -3342,7 +3343,7 @@ MOBILE CONFIG - MAX 768PX
         flex: 1 1 auto;
         min-height: 0;
         border-left: none;
-        background: var(--accent-roxo-dark);
+        /*background: var(--bg-surface);*/
     }
 
     .app-header {
@@ -3431,7 +3432,7 @@ MOBILE CONFIG - MAX 768PX
     .video-wrapper {
         aspect-ratio: 1/1;
         width: 100%;
-        box-shadow: 0;
+        box-shadow: none;
         border: none;
         border-bottom-left-radius: 0;
         border-bottom-right-radius: 0;
