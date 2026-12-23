@@ -3343,7 +3343,7 @@ MOBILE CONFIG - MAX 768PX
         flex: 1 1 auto;
         min-height: 0;
         border-left: none;
-        /*background: var(--bg-surface);*/
+        background: radial-gradient(circle,rgb(62, 3, 98) 0%, rgba(0, 0, 0, 0) 100%);
     }
 
     .app-header {
