@@ -621,7 +621,7 @@ button:active {
     width: clamp(2.5rem, 6vw, 3.5rem);
     height: auto;
     background: #333;
-    border-radius: 4px;
+    border-radius: 50%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
 }
@@ -787,9 +787,9 @@ button:active {
 }
 
 .current-thumb {
-    width: clamp(50px, 6vw, 65px);
-    aspect-ratio: 4 / 3;
-    border-radius: 4px;
+    width: clamp(2.5rem, 6vw, 65px);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
     flex-shrink: 0;
     background-image: url(/icons/icon192.png);
     background-repeat: no-repeat;
