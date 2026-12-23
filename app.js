@@ -2964,7 +2964,13 @@ async function initApp() {
     // Keep the content area aligned with the actual header and player footer,
     // including the warm-start paths that return before the full initialization.
     setLayoutVars();
-    window.addEventListener('resize', setLayoutVars);
+    scheduleLayoutVars();
+    window.addEventListener('resize', scheduleLayoutVars);
+    window.addEventListener('orientationchange', scheduleLayoutVars);
+    window.addEventListener('pageshow', scheduleLayoutVars);
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', scheduleLayoutVars);
+    }
     
     // 🔄 DETECÇÃO DE WARM/COLD START - PRIMEIRA VEZ AQUI
     if (APP_IS_WARM_START === null) {
@@ -3281,6 +3287,17 @@ function safeRender() {
 }
 
 
+let layoutVarsFrameId = null;
+
+function scheduleLayoutVars() {
+    if (layoutVarsFrameId !== null) return;
+
+    layoutVarsFrameId = requestAnimationFrame(() => {
+        layoutVarsFrameId = null;
+        setLayoutVars();
+    });
+}
+
 // Sincroniza as variáveis CSS de altura do header/footer com os valores reais do DOM
 function setLayoutVars() {
     const root = document.documentElement;
@@ -3296,7 +3313,7 @@ function setLayoutVars() {
     // Usar ResizeObserver apenas para footer (header não muda de altura dinamicamente)
     if (typeof ResizeObserver !== 'undefined' && footer && !footer.__observing) {
         try {
-            const ro = new ResizeObserver(() => setLayoutVars());
+            const ro = new ResizeObserver(scheduleLayoutVars);
             ro.observe(footer);
             footer.__observing = true;
         } catch (e) {
