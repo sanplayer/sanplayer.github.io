@@ -808,7 +808,8 @@ button:active {
 .current-details .c-title {
     display: block;
     font-weight: bold;
-    font-size: var(--font-mt);
+    font-size: var(--font-lg);
+    color: var(--accent-roxo);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
