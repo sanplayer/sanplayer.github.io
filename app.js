@@ -8064,6 +8064,15 @@ function setupEventListeners() {
     //    CRIE novos listeners ou novos botões ao invés disso
     // ============================================================================
     
+    // Link Home na sidebar (navegação SPA sem reload)
+    const linkHome = document.getElementById('link-home');
+    if (linkHome) {
+        linkHome.addEventListener('click', (e) => {
+            e.preventDefault();
+            loadHome();
+        });
+    }
+
     // Modal de playlists
     document.getElementById('link-playlists').addEventListener('click', (e) => {
         e.preventDefault();
