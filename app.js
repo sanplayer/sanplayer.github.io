@@ -4396,7 +4396,7 @@ async function loadHome() {
     document.body.classList.add('is-routing');
     
     try {
-        await selectPlaylistByIndex(0);
+        await selectPlaylistForVisualization(0, false);
         refreshPlayerUI();
     } catch (error) {
         console.error('Erro ao carregar home:', error);
