@@ -21,11 +21,6 @@
           "artist": "Lairton e Seus Teclados"
         },
         {
-          "id": "meq3SGOpluU",
-          "title": "Me Libera",
-          "artist": "Banda Djavú e DJ Juninho Portugal"
-        },
-        {
           "id": "wz88J65-Y-0",
           "title": "Não Me Deixe Aqui no Chão",
           "artist": "Grupo Arrocha"
@@ -53,12 +48,17 @@
         {
           "id": "StJYTA7wvpY",
           "title": "Homem Safado",
-          "artist": "Os Clones"
+          "artist": "Os Clones  •  Na Pegada do Arrocha"
         },
         {
           "id": "rgt2rMfmxwY",
           "title": "20 Grandes Sucessos",
           "artist": "Reginaldo Rossi"
+        },
+        {
+          "id": "DA2dN0Nd_2c",
+          "title": "DVD Banda Calypso 2003",
+          "artist": "Banda Calypso"
         }
       ]
     }
