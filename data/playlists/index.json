@@ -201,6 +201,13 @@
     "name": "Acústico MTV 2004",
     "cover": "acustico-mtv.jpg",
     "url": "./data/playlists/acustico-mtv.json"
+  },
+    {
+    "id": "luna-max-ai",
+    "title": "Luna MAX AI",
+    "name": "Luna MAX AI",
+    "cover": "luna-max-ai.jpg",
+    "url": "./data/playlists/luna-max-ai.json"
   }
 
 ]
