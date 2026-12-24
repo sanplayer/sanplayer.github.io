@@ -11,6 +11,11 @@
           "artist": "Silvanno Salles"
         },
         {
+          "id": "DA2dN0Nd_2c",
+          "title": "DVD Banda Calypso 2003",
+          "artist": "Banda Calypso"
+        },
+        {
           "id": "M7Y5b3dg274",
           "title": "A Fila Anda",
           "artist": "Léo Magalhães"
@@ -54,11 +59,6 @@
           "id": "rgt2rMfmxwY",
           "title": "20 Grandes Sucessos",
           "artist": "Reginaldo Rossi"
-        },
-        {
-          "id": "DA2dN0Nd_2c",
-          "title": "DVD Banda Calypso 2003",
-          "artist": "Banda Calypso"
         }
       ]
     }
