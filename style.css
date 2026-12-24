@@ -3194,7 +3194,7 @@ button:active {
 .modal.modal-fullscreen .modal-content {
     top: var(--safe-area-top);
     height: 100%;
-    padding-bottom: calc(var(--safe-area-bottom) + 100px);
+    padding-bottom: calc(var(--safe-area-bottom) + 0px);
 }
 
 /* ============================================================================
