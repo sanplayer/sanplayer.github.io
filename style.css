@@ -810,7 +810,6 @@ button:active {
     display: block;
     font-weight: bold;
     font-size: var(--font-lg);
-    color: var(--accent-roxo);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
