@@ -21,6 +21,13 @@
     "url": "./data/playlists/history.json"
   },
   {
+    "id": "oração-ilustrada",
+    "title": "Oração Ilustrada",
+    "name": "Oração Ilustrada",
+    "cover": "oração-ilustrada.jpg",
+    "url": "./data/playlists/oracao-ilustrada.json"
+  },  
+  {
     "id": "lovemusic",
     "title": "Love Music",
     "name": "Love Music",
