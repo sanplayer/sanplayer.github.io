@@ -1,0 +1,21 @@
+{
+  "playlists": [
+     {
+      "name": "History",
+      "slug": "history",
+      "cover": "history.jpg",
+      "videos": [
+        {
+          "id": "UjnNPziD_ks",
+          "title": "A Queda dos Anjos: Da Rebelião ao Julgamento dos Nefilins",
+          "artist": "Oração Ilustrada"
+        },
+                {
+          "id": "12aOqKAKJzE",
+          "title": "O Segundo Livro de Enoque: O Segredo que Deus nã Revelou nem aos Seus Anjos",
+          "artist": "VERUM Dark Origins"
+        }
+      ]
+    }
+  ]
+}
