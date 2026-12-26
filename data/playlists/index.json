@@ -6,6 +6,13 @@
     "cover": "lovesongs.jpg",
     "url": "./data/playlists/lovesongs.json"
   },
+    {
+    "id": "collections",
+    "title": "Collections",
+    "name": "Collections",
+    "cover": "collections.jpg",
+    "url": "./data/playlists/collections.json"
+  },
   {
     "id": "lovemusic",
     "title": "Love Music",
