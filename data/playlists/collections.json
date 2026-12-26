@@ -1,0 +1,17 @@
+{
+  "playlists": [
+     {
+      "name": "Collection",
+      "slug": "collections",
+      "cover": "collections.jpg",
+      "videos": [
+        {
+          "id": "Bkod7r9UBwI",
+          "title": "BurningDepths - One More Year",
+          "artist": "BurningDepths"
+        },
+                {
+          "id": "WFy-mkJIHDc",
+          "title": "Inside My Soul",
+          "artist": "Snizhana Kondratieva"
+        }
