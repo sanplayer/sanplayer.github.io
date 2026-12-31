@@ -1,10 +1,275 @@
 {
   "playlists": [
     {
-      "name": "Rezilienza - Deep House",
+      "name": "Rezilienza",
       "slug": "rezilienza",
       "cover": "rezilienza.jpg",
       "videos": [
+        {
+          "id": "uXvmgf8V_Qg",
+          "title": "Salt Vanilla - Our Way",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "g-HwhA3XtIU",
+          "title": "Tuense - Under The Skin",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "utGpjoJLsqQ",
+          "title": "Toly Braun - Make You Feel",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "ZWnkyX2zJhY",
+          "title": "Lenox Deep - Summer Burns",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "SnDZDEwh3pU",
+          "title": "Toly Braun - Deep Healing",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "ZsYuQKIFLtE",
+          "title": "Bobina, Marcus Dielen, Mario Cola - Secret Land",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "3Gd9CcwgfM4",
+          "title": "Alex Van Sanders, Alexara - Side to Side",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "ymsnrZwPdzE",
+          "title": "Lenox Deep - You're My Heart, You're My Soul",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "rtiTD-iIeeo",
+          "title": "Alden Grey - Lost Messages",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "QLhEDrQYXmk",
+          "title": "Marcus Dielen - Make A Move",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "MBMZMtEpk3U",
+          "title": "DIARO - It's You",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "34bJZ0gQhG4",
+          "title": "Inside Reason - Stay In My Arms",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "_DhF6sAa7Ok",
+          "title": "Stefre Roland - Dreamstate",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "KAP7jS8oixY",
+          "title": "Umut Torun - Let Me Be Your Lover",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "72KIZ58e8k8",
+          "title": "Lenox Deep - So Strung Out",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "nPazYi1OE2o",
+          "title": "The Bestseller - Whispers in the Wind",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "Q9fTpHhowxM",
+          "title": "Gladiator - Now We Are Free",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "jQJLOe6Um-8",
+          "title": "Alden Grey - Lights Are Low Tonight",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "BidygRGQv0Y",
+          "title": "DeepTurco - Touch My Body",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "sBjzqP6taCE",
+          "title": "DeepTurco - Too Long",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "DEhw2d6MGPc",
+          "title": "Lenox Deep - Mea Culpa",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "UfUK39FRq04",
+          "title": "Fatih Koşar & DeepTurco - Dreamy",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "sjQ7fEMYpOY",
+          "title": "Umut Torun, Jaytor - Quiet",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "snKGzwBb_k8",
+          "title": "Lenox Deep - I'm Enough",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "pUMHNsapWl8",
+          "title": "Inside Reason - Believe",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "ay3E3C0Z0hM",
+          "title": "Lenox Deep - Left Behind",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "EUwqWqvVK_M",
+          "title": "GeoM - So Long",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "4Y5Mrg9weH4",
+          "title": "Amir Nazari - Your Feelings",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "JdA8as3-v1o",
+          "title": "Lenox Deep - In The Air Tonight",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "yIrTYPtV2nY",
+          "title": "Marcus Dielen, Mario Cola - 9PM",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "aIWbWquO0f0",
+          "title": "Enigma - Why",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "hTVKMncOvnI",
+          "title": "GeoM - Replay",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "RUhMUapCuGw",
+          "title": "Kensiw, Almen - Only Knew",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "BtIfK1o_pVA",
+          "title": "lotsoulful - How Deep is Your Love",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "2OSTExT6OR0",
+          "title": "Deepsan - Reach You",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "8Q90AB1Z9Es",
+          "title": "Nezhdan - Why You Tell Me",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "bNw1ITezjsM",
+          "title": "Nowakowski - Behind The Mask",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "q3xdl8oSx8E",
+          "title": "Salt Vanilla - A Memory",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "0L0oJL1GUOA",
+          "title": "LAKO - I Feel You",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "WjUIbKeOSRw",
+          "title": "Marcus Dielen, Mario Cola - Sadeness",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "BMaE2HmC7G0",
+          "title": "Ella Sakalis - Thinking It's Love",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "2nQbDGM6DAQ",
+          "title": "Berk Ocal - Fade",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "mM9AlheEuZs",
+          "title": "Inside Reason - Losing You Tonight",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "pJN14ojALZ8",
+          "title": "Nowakowski - I’m Not Coming Back",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "vW8-IiUS3Zw",
+          "title": "Lenox Deep - Watching Me",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "HCkxU8kBGt4",
+          "title": "VetLove - Feel Like",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "wp3RuRsmMKc",
+          "title": "Zhoneus Deep - Like Me Loving You",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "Wop6HC3BEE4",
+          "title": "LAKO - Deeper",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "gN9W8s_wDnw",
+          "title": "Inside Reason - Easy Love",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "6PQQQBtrvh8",
+          "title": "Papa Tin, Jaytor - Focus",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "BclnAbcMyIE",
+          "title": "Melih Aydogan - All That You Want feat. Amara",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "F_pIeFrG1fA",
+          "title": "Zhoneus Deep - Coldness",
+          "artist": "Rezilienza"
+        },
+        {
+          "id": "HzE4L-4XgcE",
+          "title": "Inside Reason - Best Selected Deep House Mix 2026",
+          "artist": "Rezilienza"
+        },
         {
           "id": "pXKwkVFL6pE",
           "title": "N.Z. - Moonlight",
@@ -68,11 +333,6 @@
         {
           "id": "fxD_syidiEA",
           "title": "Aura Tag - Easy",
-          "artist": "Rezilienza"
-        },
-        {
-          "id": "rNDIMXLOu9k",
-          "title": "Amir Nazari - Cheri Cheri Lady",
           "artist": "Rezilienza"
         },
         {
@@ -561,11 +821,6 @@
           "artist": "Rezilienza"
         },
         {
-          "id": "MlC6aj5Cabs",
-          "title": "Stoto - I Sleep Better",
-          "artist": "Rezilienza"
-        },
-        {
           "id": "yEK80dOKkxk",
           "title": "Bobina, Marcus Dielen, Mario Cola - I Feel You",
           "artist": "Rezilienza"
@@ -613,11 +868,6 @@
         {
           "id": "HljF2630-BY",
           "title": "M83 - Outro",
-          "artist": "Rezilienza"
-        },
-        {
-          "id": "AzaryXOcuCw",
-          "title": "Chris Isaak - Wicked Game",
           "artist": "Rezilienza"
         },
         {
@@ -726,11 +976,6 @@
           "artist": "Rezilienza"
         },
         {
-          "id": "6saA01k3jx8",
-          "title": "Sigrid - Everybody Knows",
-          "artist": "Rezilienza"
-        },
-        {
           "id": "-SIAXQiPHNY",
           "title": "Nikko Culture - 4AM",
           "artist": "Rezilienza"
@@ -746,28 +991,13 @@
           "artist": "Rezilienza"
         },
         {
-          "id": "9wPDH4lzjTc",
-          "title": "Paul Lock - The Heat",
-          "artist": "Rezilienza"
-        },
-        {
           "id": "dDglQGhqjb8",
           "title": "Hristo Dankov - I Feel",
           "artist": "Rezilienza"
         },
         {
-          "id": "JhEVMfHqBQU",
-          "title": "Housenick - You Got My Heart",
-          "artist": "Rezilienza"
-        },
-        {
           "id": "NSj7DtNWeDI",
           "title": "Nikko Culture - Someone Else's Love",
-          "artist": "Rezilienza"
-        },
-        {
-          "id": "FQgEPzWTNsQ",
-          "title": "Nikko Culture - 24/7",
           "artist": "Rezilienza"
         },
         {
@@ -821,11 +1051,6 @@
           "artist": "Rezilienza"
         },
         {
-          "id": "0QPlMU_OckU",
-          "title": "Nando Fortunato - I'm Better",
-          "artist": "Rezilienza"
-        },
-        {
           "id": "b9L77FdEf68",
           "title": "Nikko Culture - Silence ft. COULTUOFF & Tina LM",
           "artist": "Rezilienza"
@@ -876,11 +1101,6 @@
           "artist": "Rezilienza"
         },
         {
-          "id": "kMRyX_HcQIE",
-          "title": "Marc Philippe - You Work Wonders",
-          "artist": "Rezilienza"
-        },
-        {
           "id": "9k1v_Mrc8Ro",
           "title": "Nikko Culture - Touch Me",
           "artist": "Rezilienza"
@@ -901,11 +1121,6 @@
           "artist": "Rezilienza"
         },
         {
-          "id": "3_Sf6yozoEg",
-          "title": "Millios - Strong With You",
-          "artist": "Rezilienza"
-        },
-        {
           "id": "xMk6lGjFAGA",
           "title": "Dimitris Athanasiou - Sunset Vibes",
           "artist": "Rezilienza"
@@ -918,11 +1133,6 @@
         {
           "id": "PCsLF0Ayi7Y",
           "title": "Nikko Culture - Inside",
-          "artist": "Rezilienza"
-        },
-        {
-          "id": "C3HKDKX_9aE",
-          "title": "Dimitris Athanasiou - Around You",
           "artist": "Rezilienza"
         },
         {
@@ -941,11 +1151,6 @@
           "artist": "Rezilienza"
         },
         {
-          "id": "u5_7vUKKGlc",
-          "title": "Paul Lock, Pete Bellis & Tommy - My Oasis",
-          "artist": "Rezilienza"
-        },
-        {
           "id": "aYSjyAn8ano",
           "title": "Nikko Culture x Giulia Mihai - Dream Of You",
           "artist": "Rezilienza"
@@ -958,11 +1163,6 @@
         {
           "id": "-moa09juQys",
           "title": "Housenick - Don't Worry About Tomorrow",
-          "artist": "Rezilienza"
-        },
-        {
-          "id": "yU17P_c1_A0",
-          "title": "Paul Lock, Pete Bellis & Tommy  - Your Eyes",
           "artist": "Rezilienza"
         },
         {
@@ -1008,11 +1208,6 @@
         {
           "id": "x8Q-evYGI1A",
           "title": "Paul Lock - What You Do",
-          "artist": "Rezilienza"
-        },
-        {
-          "id": "Maxa6dI3sdc",
-          "title": "7even  - Fast Heart",
           "artist": "Rezilienza"
         },
         {
@@ -1103,11 +1298,6 @@
         {
           "id": "3uN7b__L4B8",
           "title": "Sooren - I'll be ok",
-          "artist": "Rezilienza"
-        },
-        {
-          "id": "_eEBrPPyFZM",
-          "title": "Housenick - Believe",
           "artist": "Rezilienza"
         },
         {
@@ -1216,11 +1406,6 @@
           "artist": "Rezilienza"
         },
         {
-          "id": "zn0vQfDF-yo",
-          "title": "Costa Mee, Pete Bellis & Tommy - Stay With Me",
-          "artist": "Rezilienza"
-        },
-        {
           "id": "bjw8aG6Mr1w",
           "title": "ReMan - Dancin'",
           "artist": "Rezilienza"
@@ -1273,11 +1458,6 @@
         {
           "id": "QGvj0udGHTc",
           "title": "Robert Cristian - Don't Give Up",
-          "artist": "Rezilienza"
-        },
-        {
-          "id": "yBB2XOeJLRE",
-          "title": "Housenick - Baby Don't Go",
           "artist": "Rezilienza"
         },
         {
@@ -1663,11 +1843,6 @@
         {
           "id": "0O_2I9vDoiA",
           "title": "DJ Tarkan ft. Yalena - Get Better",
-          "artist": "Rezilienza"
-        },
-        {
-          "id": "pz_Zr3U6t3k",
-          "title": "Costa Mee - Stay Another Night",
           "artist": "Rezilienza"
         }
       ]
