@@ -6302,6 +6302,7 @@ function loadVideo(video) {
         return;  // Silencioso durante restore
     }
 
+    clearYouTubeErrorOverlay();
     pendingCueVideoId = video.id;
 
     if (ytPlayer && player.ytReady && typeof ytPlayer.cueVideoById === 'function') {
@@ -6443,6 +6444,7 @@ function onYouTubeIframeAPIReady() {
             events: {
                 onReady: onPlayerReady,
                 onStateChange: onPlayerStateChange,
+                onError: onPlayerError,
             }
         });
     } catch (error) {
@@ -6453,6 +6455,38 @@ function onYouTubeIframeAPIReady() {
 }
 
 window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+
+function clearYouTubeErrorOverlay() {
+    const playerElement = document.getElementById('player');
+    const errorOverlay = document.getElementById('youtube-error-overlay');
+
+    playerElement?.classList.remove('youtube-error-active');
+    errorOverlay?.classList.remove('is-visible');
+    errorOverlay?.setAttribute('aria-hidden', 'true');
+}
+
+function showYouTubeErrorOverlay() {
+    const playerElement = document.getElementById('player');
+    const errorOverlay = document.getElementById('youtube-error-overlay');
+
+    if (!playerElement || !errorOverlay) return;
+
+    playerElement.classList.add('youtube-error-active');
+    errorOverlay.classList.add('is-visible');
+    errorOverlay.setAttribute('aria-hidden', 'false');
+}
+
+function onPlayerError(event) {
+    const errorCode = Number(event?.data);
+    if (errorCode !== 101 && errorCode !== 150) return;
+
+    showYouTubeErrorOverlay();
+    player.isPlaying = false;
+    updatePlayPauseButton();
+    updateProgressBar();
+    updatePlayingIndicatorAnimationState();
+    MediaBridge.setPlaybackState(false);
+}
 
 function blockCaptions(playerInstance) {
     if (!playerInstance) return;
