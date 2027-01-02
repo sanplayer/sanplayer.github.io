@@ -26,7 +26,15 @@
     "name": "Oração Ilustrada",
     "cover": "oração-ilustrada.jpg",
     "url": "./data/playlists/oracao-ilustrada.json"
-  },  
+  },
+    {
+    "id": "el-poder-de-la-palabra",
+    "title": "El Poder de La Palabra",
+    "name": "El Poder de La Palabra",
+    "cover": "el-poder-de-la-palabra.jpg",
+    "url": "./data/playlists/el-poder-de-la-palabra.json"
+  },
+
   {
     "id": "lovemusic",
     "title": "Love Music",
